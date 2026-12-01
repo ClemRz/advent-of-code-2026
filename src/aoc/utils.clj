@@ -1,10 +1,23 @@
 (ns aoc.utils
-  (:require [clojure.java.io :as io]
-            [criterium.core :as crit]))
+  (:require [clojure.java.io :as io])
+  (:import (java.io IOException)))
 
-(defn slurp-input
-  []
-  (-> *ns* (str ".txt") io/resource slurp))
+(defn read-lines
+  [path handler]
+  (let [file (io/file path)]
+    (when-not (.exists file)
+      (throw (ex-info (str "File not found: " path) {:type :file-error :path path})))
+    (try
+      (with-open [rdr (io/reader file)]
+        (let [rows (line-seq rdr)]
+          (when (empty? rows)
+            (throw (ex-info (str "File has no data: " path) {:type :empty-file :path path})))
+          (handler rows)))
+      (catch IOException e (throw (ex-info (str "Cannot read file: " path) {:type :file-error :path path} e))))))
+
+(defn read-input
+  [handler]
+  (-> *ns* (str ".txt") io/resource (read-lines handler)))
 
 (defn print-matrix
   [directory width height]
@@ -60,7 +73,3 @@
            (zipmap [:matrix :index :directory]))
       (assoc :width (-> lines first count)
              :height (count lines))))
-
-(defn bench
-  [x]
-  (crit/with-progress-reporting (crit/quick-bench x)))

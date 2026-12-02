@@ -1,23 +1,36 @@
 (ns aoc.utils
   (:require [clojure.java.io :as io])
-  (:import (java.io IOException)))
+  (:import (java.io BufferedReader IOException)))
 
-(defn read-lines
-  [path handler]
+(defn char-seq
+  "Returns the chars of text from rdr as a lazy sequence.
+  rdr must implement java.io.BufferedReader."
+  [^BufferedReader rdr]
+  (when-let [chr (.read rdr)]
+    (when-not (neg? chr)
+      (cons (char chr) (lazy-seq (char-seq rdr))))))
+
+(defn read-x
+  [x-seq path handler]
   (let [file (io/file path)]
     (when-not (.exists file)
       (throw (ex-info (str "File not found: " path) {:type :file-error :path path})))
     (try
       (with-open [rdr (io/reader file)]
-        (let [rows (line-seq rdr)]
-          (when (empty? rows)
+        (let [lzy-sq (x-seq rdr)]
+          (when (empty? lzy-sq)
             (throw (ex-info (str "File has no data: " path) {:type :empty-file :path path})))
-          (handler rows)))
+          (handler lzy-sq)))
       (catch IOException e (throw (ex-info (str "Cannot read file: " path) {:type :file-error :path path} e))))))
 
+(def read-lines (partial read-x line-seq))
+(def read-chars (partial read-x char-seq))
+
 (defn read-input
-  [handler]
-  (-> *ns* (str ".txt") io/resource (read-lines handler)))
+  ([handler]
+   (read-input read-lines handler))
+  ([rdr handler]
+   (-> *ns* (str ".txt") io/resource (rdr handler))))
 
 (defn print-matrix
   [directory width height]

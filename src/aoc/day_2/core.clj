@@ -41,10 +41,10 @@
 
 (comment
   ;; Part #1: 3559
-  ;; 4.052959 msecs
+  ;; 4 msecs
   (time (read-input read-chars (partial -main false)))
 
   ;; Part #2: 5833
-  ;; 6.707916 msecs
+  ;; 7 msecs
   (time (read-input read-chars (partial -main true)))
   )

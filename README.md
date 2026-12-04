@@ -18,9 +18,9 @@ This year my personal goal is to solve each part with zero lines of AI-produced 
 
 | Day | Part 1 | Part 2 | Comments                              |
 |-----|--------|--------|---------------------------------------|
-| 1   |   |  |                                       |
-| 2   |  |  |   |
-| 3   |  |  |                                       |
+| 1   |   ✓|   ✓|                                       |
+| 2   |   ✓|   ✓|   |
+| 3   |   ✓|  |                                       |
 | 4   |  |  |                                       |
 | 5   |  |  |                                       |
 | 6   |  |  |                                       |

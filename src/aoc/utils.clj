@@ -79,10 +79,12 @@
 
 (defn parse-matrix
   [lines]
-  (-> (->> lines
-           (map-indexed parse-row)
-           (mapcat identity)
-           ((juxt identity index directory))
-           (zipmap [:matrix :index :directory]))
-      (assoc :width (-> lines first count)
-             :height (count lines))))
+  (as-> (->> lines
+             (map-indexed parse-row)
+             (mapcat identity)
+             ((juxt identity index directory))
+             (zipmap [:matrix :index :directory])) m
+        (assoc m :width (-> lines first count)
+                 :height (count lines))
+        (assoc m :max-x (-> m :width dec)
+                 :max-y (-> m :height dec))))

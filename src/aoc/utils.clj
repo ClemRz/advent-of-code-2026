@@ -33,7 +33,7 @@
    (-> *ns* (str ".txt") io/resource (rdr handler))))
 
 (defn print-matrix
-  [directory width height]
+  [{:keys [directory width height]}]
   (println
     (reduce
       (fn [acc x]
@@ -87,4 +87,5 @@
         (assoc m :width (-> lines first count)
                  :height (count lines))
         (assoc m :max-x (-> m :width dec)
-                 :max-y (-> m :height dec))))
+                 :max-y (-> m :height dec)
+                 :size (* (:width m) (:height m)))))
